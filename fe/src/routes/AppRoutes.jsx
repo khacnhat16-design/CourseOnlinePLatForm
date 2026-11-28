@@ -13,6 +13,7 @@ import CourseDetailPage from '../pages/user/CourseDetailPage.jsx';
 import CheckoutPage from '../pages/user/CheckoutPage.jsx';
 import PaymentResultPage from '../pages/user/PaymentResultPage.jsx';
 import AccountHistoryPage from '../pages/user/AccountHistoryPage.jsx';
+import MyCoursesPage from '../pages/user/MyCoursesPage.jsx';
 import AdminDashboardPage from '../pages/admin/AdminDashboardPage.jsx';
 import AdminCoursesPage from '../pages/admin/AdminCoursesPage.jsx';
 import AdminUsersPage from '../pages/admin/AdminUsersPage.jsx';
@@ -34,7 +35,9 @@ export default function AppRoutes() {
         <Route element={<ProtectedRoute />}>
           <Route path="/checkout/:courseId" element={<CheckoutPage />} />
           <Route path="/payment-result/:orderCode" element={<PaymentResultPage />} />
+          <Route path="/my-courses" element={<MyCoursesPage />} />
           <Route path="/account" element={<AccountHistoryPage />} />
+          <Route path="/profile" element={<AccountHistoryPage />} />
         </Route>
       </Route>
 
