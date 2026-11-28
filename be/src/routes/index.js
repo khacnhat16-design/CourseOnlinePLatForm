@@ -12,7 +12,12 @@ router.use('/auth', authRoutes);
 router.use('/courses', courseRoutes);
 router.use('/orders', orderRoutes);
 router.use('/payments', paymentRoutes);
+router.use('/payment', paymentRoutes);
 router.use('/enrollments', enrollmentRoutes);
 router.use('/admin', adminRoutes);
+
+// Shortcut routes cho webhook SePay
+router.use('/webhook', paymentRoutes);
+router.use('/sepay-webhook', paymentRoutes);
 
 export default router;

@@ -17,7 +17,16 @@ router.get('/check-order/:orderCode', authenticate, paymentController.checkOrder
 // Xác nhận chuyển khoản từ phía giao diện học viên
 router.post('/confirm-transfer', authenticate, paymentController.confirmTransfer);
 
-// Webhook từ SePay khi có biến động tài khoản ngân hàng (Có xác thực chữ ký/secret)
+// Webhook từ SePay khi có biến động tài khoản ngân hàng (Hỗ trợ cả /webhook và /sepay-webhook)
 router.post('/sepay-webhook', verifySepayWebhook, paymentController.handleSepayWebhook);
+router.post('/webhook', verifySepayWebhook, paymentController.handleSepayWebhook);
+
+// GET endpoint kiểm tra trạng thái webhook (hữu ích cho SePay ping kiểm tra URL)
+router.get('/sepay-webhook', (req, res) => {
+  res.status(200).json({ status: 'ok', message: 'SePay Webhook endpoint is active and listening' });
+});
+router.get('/webhook', (req, res) => {
+  res.status(200).json({ status: 'ok', message: 'SePay Webhook endpoint is active and listening' });
+});
 
 export default router;
