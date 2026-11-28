@@ -47,6 +47,7 @@ app.get('/health', (req, res) => {
 });
 
 app.use('/api', routes);
+app.use('/', routes);
 app.use(errorHandler);
 
 export default app;

@@ -14,22 +14,32 @@ export const verifySepayWebhook = (req, res, next) => {
     return next();
   }
 
-  const authHeader = req.headers.authorization || '';
-  const xSecretKey = req.headers['x-secret-key'] || req.headers['x-sepay-secret'] || '';
+  const authHeader = (req.headers.authorization || '').trim();
+  const xSecretKey = (
+    req.headers['x-secret-key'] ||
+    req.headers['x-sepay-secret'] ||
+    req.headers['x-api-key'] ||
+    req.headers['apikey'] ||
+    ''
+  ).trim();
 
-  // SePay thường gửi: "Apikey <SECRET>" hoặc "Bearer <SECRET>"
+  // SePay thường gửi: "Apikey <SECRET>" hoặc "Bearer <SECRET>" hoặc trong header tùy chỉnh
   const isAuthorized =
     (webhookSecret && (
       authHeader.includes(webhookSecret) ||
       authHeader === `Apikey ${webhookSecret}` ||
       authHeader === `Bearer ${webhookSecret}` ||
-      xSecretKey === webhookSecret
+      xSecretKey === webhookSecret ||
+      authHeader.toLowerCase().includes(webhookSecret.toLowerCase()) ||
+      xSecretKey.toLowerCase() === webhookSecret.toLowerCase()
     )) ||
     (apiKey && (
       authHeader.includes(apiKey) ||
       authHeader === `Apikey ${apiKey}` ||
       authHeader === `Bearer ${apiKey}` ||
-      xSecretKey === apiKey
+      xSecretKey === apiKey ||
+      authHeader.toLowerCase().includes(apiKey.toLowerCase()) ||
+      xSecretKey.toLowerCase() === apiKey.toLowerCase()
     ));
 
   if (!isAuthorized) {

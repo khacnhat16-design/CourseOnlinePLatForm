@@ -256,11 +256,17 @@ export const paymentService = {
    * Xử lý webhook từ SePay khi có biến động số dư chuyển khoản
    */
   async processSepayWebhook(payload) {
-    if (!payload || !payload.id) {
-      throw new Error('Payload SePay không hợp lệ.');
+    if (!payload || typeof payload !== 'object') {
+      return { success: true, message: 'SePay Webhook ping received.' };
     }
 
-    const sepayTxId = payload.id.toString();
+    const sepayTxId = (
+      payload.id ??
+      payload.transaction_id ??
+      payload.transactionId ??
+      payload.referenceCode ??
+      `TEST_${Date.now()}`
+    ).toString();
 
     // 1. Kiểm tra Idempotency - nếu giao dịch này đã được xử lý rồi thì bỏ qua
     const { data: existingTx } = await supabaseAdmin
