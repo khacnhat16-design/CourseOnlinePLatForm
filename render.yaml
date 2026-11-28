@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: courseonlineplatform-be
+    runtime: node
+    plan: free
+    region: singapore
+    rootDir: be
+    buildCommand: npm install
+    startCommand: node src/server.js
+    healthCheckPath: /health
+    autoDeploy: true
